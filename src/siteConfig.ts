@@ -1,8 +1,8 @@
 export const siteConfig = {
   clinicName: '[Clinic Name]',
   city: '[City]',
-  phone: '+91 98765 43210',
-  whatsapp: '919876543210',
+  phone: '+91 70148 65202',
+  whatsapp: '917014865202',
   address: '12, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038',
   googleMapsUrl: 'https://maps.google.com/?q=dentist+Indiranagar+Bengaluru',
   mapEmbedUrl: 'https://maps.google.com/maps?q=dentist%20Indiranagar%20Bengaluru&output=embed',
