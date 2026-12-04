@@ -265,7 +265,9 @@ export function ContactSection() {
             <Phone size={18} aria-hidden="true" />
             <div>
               <strong>Call SKYON</strong>
-              <a href={skyonTelHref}>{siteConfig.phone}</a>
+              <a href={skyonTelHref} aria-label={`Call SKYON at ${siteConfig.phone}`}>
+                Call SKYON: {siteConfig.phone}
+              </a>
             </div>
           </div>
           <div className="contact-detail">

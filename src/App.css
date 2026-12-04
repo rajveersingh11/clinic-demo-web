@@ -100,6 +100,7 @@
 .hero-image-frame { position: relative; height: 430px; overflow: hidden; border-radius: 190px 190px 20px 20px; background: var(--mint-100); box-shadow: 0 27px 70px rgba(14,59,46,.15); }
 .hero-image-frame::after { position: absolute; content: ''; inset: 45% 0 0; background: linear-gradient(0deg, rgba(7,29,22,.55), transparent); }
 .hero-image-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-image-frame .illustrative-badge { top: 14px; left: 50%; transform: translateX(-50%); }
 .hero-image-label { position: absolute; z-index: 1; bottom: 23px; left: 24px; display: flex; align-items: center; gap: 11px; color: #fff; }
 .label-icon { width: 38px; height: 38px; display: grid; place-items: center; color: var(--forest-950); background: var(--mint-400); border-radius: 50%; }
 .hero-image-label strong, .hero-image-label small { display: block; }
@@ -312,6 +313,7 @@
 .treatment-benefits span { display: flex; align-items: center; gap: 8px; color: #355b4b; font-size: 11px; }
 .treatment-benefits svg { color: var(--emerald-600); }
 .treatment-hero-photo { position: relative; height: 400px; overflow: hidden; border-radius: 160px 17px 17px 17px; box-shadow: var(--shadow); }
+.treatment-hero-photo .illustrative-badge { top: 14px; right: 14px; left: auto; }
 .treatment-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
 .treatment-photo-tag { position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 8px; padding: 10px 13px; border-radius: 99px; color: var(--forest-900); background: #fff; font-size: 12px; font-weight: 700; }
 .treatment-photo-tag svg { color: var(--emerald-600); }
@@ -403,6 +405,7 @@
 .outreach-grid > div:first-child > p { max-width: 490px; margin-bottom: 22px; color: rgba(255,255,255,.7); font-size: 13px; }
 .outreach-grid .button { min-height: 45px; font-size: 11px; }
 .outreach-visual { position: relative; min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 24px; border-radius: 14px 120px 14px 14px; background: linear-gradient(145deg, rgba(94,190,151,.38), rgba(23,77,56,.3)), url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=950&q=80') center/cover; }
+.outreach-visual .illustrative-badge { top: auto; right: 14px; bottom: 14px; left: auto; }
 .outreach-visual > span:not(.illustrative-badge) { width: 49px; height: 49px; display: grid; place-items: center; margin-bottom: auto; color: var(--forest-950); background: var(--mint-400); border-radius: 50%; }
 .outreach-visual strong { color: #fff; font-family: 'Fraunces', Georgia, serif; font-size: 23px; }
 .outreach-visual small { color: rgba(255,255,255,.8); font-size: 12px; }
