@@ -1,24 +1,23 @@
-import { ArrowRight, Check, CheckCircle2, MessageCircle, Phone, ScanLine } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { ArrowRight, Phone, ScanLine } from 'lucide-react'
 import { ContactSection } from '../components/Layout'
 import { PageMeta } from '../components/PageMeta'
 import { BookButton, ButtonLink, PageIntro } from '../components/UI'
 import { useBooking } from '../context/BookingContext'
-import { siteConfig } from '../siteConfig'
+import { siteConfig, skyonTelHref } from '../siteConfig'
 
 export function ContactPage() {
   return (
     <>
-      <PageMeta title="Contact & Location" description={`Find ${siteConfig.clinicName}, view opening hours or request an appointment in ${siteConfig.city}.`} />
+      <PageMeta title="Contact" description={`Contact details for the ${siteConfig.clinicName} sample website by SKYON IT Solutions.`} />
       <main id="main-content">
         <PageIntro
-          eyebrow="We’re easy to find"
+          eyebrow="Sample contact page"
           title={
             <>
-              We’re here when <em>you need us.</em>
+              Contact &amp; <em>sample details.</em>
             </>
           }
-          lead="Ask a question, plan your first visit or find your way to our clinic. We’re happy to help."
+          lead="Demo clinic details and direct SKYON IT Solutions contact options."
         />
         <ContactSection />
       </main>
@@ -31,43 +30,43 @@ export function EmergencyPage() {
   return (
     <>
       <PageMeta
-        title="Emergency Dentist"
-        description={`Dental pain or urgent concern? Contact ${siteConfig.clinicName} for guidance and appointment availability.`}
+        title="Emergency Dental Information"
+        description={`General urgent dental care guidance page in the ${siteConfig.clinicName} sample website.`}
       />
       <main id="main-content">
         <section className="emergency-hero">
           <div className="container emergency-inner">
-            <span className="eyebrow emergency-eyebrow">Urgent dental concern</span>
+            <span className="eyebrow emergency-eyebrow">Urgent dental information</span>
             <h1>
-              Dental pain can feel worrying. <em>Let’s help you find care.</em>
+              Dental pain can feel worrying. <em>Know the general steps.</em>
             </h1>
             <p>
-              If you have a dental concern that needs attention, call us and we’ll help you understand the next step and check appointment availability.
+              This sample page demonstrates how an urgent dental guidance page can be structured. For real dental emergencies, contact a local dentist or emergency medical service.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href={`tel:${siteConfig.phone.replace(/\s/g, '')}`}>
-                <Phone size={17} aria-hidden="true" /> Call {siteConfig.phone}
+              <a className="button button-primary" href={skyonTelHref}>
+                <Phone size={17} aria-hidden="true" /> Call SKYON ({siteConfig.phone})
               </a>
               <button type="button" className="button button-outline" onClick={openBooking}>
-                Request an appointment <ArrowRight size={17} aria-hidden="true" />
+                Book appointment <ArrowRight size={17} aria-hidden="true" />
               </button>
             </div>
             <span className="emergency-small">
-              Open {siteConfig.hours}. If you have severe facial swelling, difficulty breathing or swallowing, seek urgent medical care.
+              Sample hours: {siteConfig.hours}. If you experience severe facial swelling, difficulty breathing or swallowing, seek urgent medical care immediately.
             </span>
           </div>
         </section>
         <section className="section">
           <div className="container emergency-guidance">
-            <span className="eyebrow">What to do now</span>
+            <span className="eyebrow">General guidance</span>
             <h2>
-              Small steps while you arrange <em>care.</em>
+              Steps to take when seeking <em>urgent care.</em>
             </h2>
             <div className="guidance-grid">
               {[
-                ['Call us first', 'We can advise on appointment availability and help you plan a visit.'],
-                ['Share what you’re feeling', 'Let the team know when symptoms began and what makes them better or worse.'],
-                ['Seek urgent medical help', 'For facial swelling with difficulty breathing or swallowing, go to emergency care.'],
+                ['Contact a clinic promptly', 'Call a dental practice early to describe symptoms and check appointment availability.'],
+                ['Note key symptoms', 'Keep track of when discomfort began, any swelling and what triggers pain.'],
+                ['Seek urgent medical help', 'For facial swelling affecting breathing or swallowing, go to emergency medical care.'],
               ].map(([title, text], index) => (
                 <article className="guidance-card" key={title}>
                   <span>0{index + 1}</span>
@@ -83,67 +82,19 @@ export function EmergencyPage() {
   )
 }
 
-export function PricingPage() {
-  const { openBooking } = useBooking()
-  return (
-    <>
-      <PageMeta title="Pricing & EMI" description={`Learn about treatment estimates and payment options at ${siteConfig.clinicName}.`} />
-      <main id="main-content">
-        <PageIntro
-          eyebrow="Clear plans, thoughtful care"
-          title={
-            <>
-              Care that fits your <em>life and budget.</em>
-            </>
-          }
-          lead="Fees depend on your individual needs. We’ll explain an estimated cost range in writing before treatment, and answer questions about payment options."
-        />
-        <section className="section">
-          <div className="container pricing-grid pricing-page-grid">
-            {[
-              ['Consultation & checkup', '₹[XX,XXX]', 'A first step to understand your needs.'],
-              ['Clear aligners', '₹[XX,XXX]', 'An estimated range based on your smile assessment.'],
-              ['Dental implants', '₹[XX,XXX]', 'Your plan depends on 3D imaging and clinical findings.'],
-              ['Root canal treatment', '₹[XX,XXX]', 'Cost depends on the tooth and restoration required.'],
-            ].map(([name, amount, text]) => (
-              <article className="price-card" key={name}>
-                <span className="eyebrow">{name}</span>
-                <strong>{amount}</strong>
-                <p>{text}</p>
-                <span className="emi-badge">
-                  <CheckCircle2 size={14} aria-hidden="true" /> 0% EMI options available
-                </span>
-                <button type="button" className="price-link" onClick={openBooking}>
-                  Ask about costs <ArrowRight size={15} aria-hidden="true" />
-                </button>
-              </article>
-            ))}
-          </div>
-          <div className="container pricing-info">
-            <p>
-              <strong>Please note:</strong> Online prices are placeholders and not a quote. Your dentist will provide an estimated cost range after assessment; the final cost may vary based on clinical needs.
-            </p>
-            <BookButton>Discuss your treatment plan</BookButton>
-          </div>
-        </section>
-      </main>
-    </>
-  )
-}
-
 export function VirtualTourPage() {
   return (
     <>
-      <PageMeta title="360° Virtual Tour" description={`Take a look around the calm, modern spaces at ${siteConfig.clinicName}.`} />
+      <PageMeta title="Virtual Tour Preview" description={`Sample virtual tour placeholder page for ${siteConfig.clinicName}.`} />
       <main id="main-content">
         <PageIntro
-          eyebrow="Take a look around"
+          eyebrow="Sample tour page"
           title={
             <>
-              A space designed to help you <em>feel at ease.</em>
+              Virtual clinic tour <em>placeholder.</em>
             </>
           }
-          lead="We want your first visit to feel a little more familiar. Explore the kind of spaces and details you can expect when you visit."
+          lead="This page shows where a clinic can embed a 360-degree clinic walkthrough or facility preview."
           image="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1100&q=85"
         />
         <section className="section">
@@ -151,9 +102,9 @@ export function VirtualTourPage() {
             <span className="service-icon">
               <ScanLine size={24} aria-hidden="true" />
             </span>
-            <h2>Your virtual tour is coming soon.</h2>
-            <p>In the meantime, our team would be happy to show you around when you visit or answer questions before you book.</p>
-            <BookButton>Plan a visit</BookButton>
+            <h2>360° tour space reserved for clinic media.</h2>
+            <p>In a live clinic site, an interactive tour embed or photography showcase can be placed here.</p>
+            <BookButton>Book appointment</BookButton>
           </div>
         </section>
       </main>
@@ -171,97 +122,57 @@ export function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
       />
       <main id="main-content">
         <PageIntro
-          eyebrow="The important details"
+          eyebrow="Sample legal page"
           title={
             privacy ? (
               <>
-                Your privacy <em>matters.</em>
+                Sample privacy <em>information.</em>
               </>
             ) : (
               <>
-                Clear terms, <em>clear care.</em>
+                Sample terms of <em>use.</em>
               </>
             )
           }
           lead={
             privacy
-              ? 'We take your trust seriously. Here is how we handle information you share with our team.'
-              : 'These terms explain how to use this website and the information it provides.'
+              ? 'Placeholder privacy policy layout for the SKYON Demo Dental Clinic website sample.'
+              : 'Placeholder terms layout explaining the demonstration nature of this sample website.'
           }
         />
         <section className="section legal-section">
           <div className="container legal-copy">
             {privacy ? (
               <>
-                <h2>Information you share with us</h2>
+                <h2>Demo website notice</h2>
                 <p>
-                  We use the details you submit through appointment and assessment forms to respond to your request and coordinate care. Please do not share highly sensitive medical information through this website.
+                  {siteConfig.clinicName} is a sample design by SKYON IT Solutions and is not a real clinic. Appointment and assessment forms are disabled and no patient bookings or photos are collected through this site.
                 </p>
-                <h2>How we use your information</h2>
+                <h2>External contact links</h2>
                 <p>
-                  Your information may be used to contact you about a requested appointment or assessment, provide relevant clinic information and improve our services. We do not sell your personal information.
+                  Call and WhatsApp buttons connect directly to SKYON IT Solutions for website inquiries. Reviewing or messaging via WhatsApp is governed by WhatsApp’s own terms and privacy policies.
                 </p>
-                <h2>Photos and attachments</h2>
+                <h2>Contact</h2>
                 <p>
-                  Photos you choose to upload are used only to help us respond to your assessment request. A photo is not a diagnosis. Any use of patient photos for other purposes requires separate consent.
-                </p>
-                <h2>Your choices</h2>
-                <p>
-                  You may ask us about the personal information you have shared or request that we update it by contacting {siteConfig.email}.
+                  For questions about this website sample, contact {siteConfig.email}.
                 </p>
                 <p>Last updated: December 2026</p>
               </>
             ) : (
               <>
-                <h2>Website information</h2>
+                <h2>Sample website purpose</h2>
                 <p>
-                  The information on this website is for general educational purposes and is not a substitute for a consultation, diagnosis or treatment advice from a qualified dental professional.
+                  This website is a demonstration template created by SKYON IT Solutions. Content is for general educational and layout illustration only and is not medical or dental advice.
                 </p>
-                <h2>Clinical outcomes</h2>
+                <h2>No clinical services</h2>
                 <p>
-                  Dental treatment and results vary based on individual circumstances. Your dentist will discuss benefits, risks, alternatives and expected outcomes before treatment.
-                </p>
-                <h2>Appointments and estimates</h2>
-                <p>
-                  Submitting an appointment request does not confirm a booking. A coordinator will contact you to confirm a suitable time. Online prices are placeholders and represent estimated cost ranges only.
+                  {siteConfig.clinicName} is not an operating dental practice. No appointments are booked and no diagnosis or treatment outcomes are offered or guaranteed.
                 </p>
                 <h2>Contact</h2>
-                <p>For questions about these terms, contact {siteConfig.email}.</p>
+                <p>For inquiries regarding a dental website, contact {siteConfig.email}.</p>
                 <p>Last updated: December 2026</p>
               </>
             )}
-          </div>
-        </section>
-      </main>
-    </>
-  )
-}
-
-export function ThankYouPage() {
-  const location = useLocation()
-  const state = (location.state as { name?: string; concern?: string } | null) ?? null
-  const firstName = state?.name?.trim().split(/\s+/)[0]
-
-  return (
-    <>
-      <PageMeta title="Thank You" description="Your request has been received." />
-      <main id="main-content">
-        <section className="thankyou-page">
-          <div className="success-icon">
-            <Check size={28} aria-hidden="true" />
-          </div>
-          <span className="eyebrow">Thank you</span>
-          <h1>{firstName ? `Your request is with us, ${firstName}.` : 'Your request is with us.'}</h1>
-          <p>
-            Our coordinator will be in touch shortly{state?.concern ? ` regarding ${state.concern.toLowerCase()}` : ''}. If you need help sooner, call or message our team.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" to="/">
-              Back to home <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            <a className="button button-outline" href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noreferrer">
-              <MessageCircle size={17} aria-hidden="true" /> Chat on WhatsApp
-            </a>
           </div>
         </section>
       </main>
@@ -275,9 +186,9 @@ export function NotFoundPage() {
       <PageMeta title="Page Not Found" description="This page could not be found." />
       <main id="main-content">
         <section className="thankyou-page">
-          <span className="eyebrow">That page moved</span>
+          <span className="eyebrow">Page not found</span>
           <h1>Let’s find your way back.</h1>
-          <p>The page you’re looking for may have moved or is no longer available.</p>
+          <p>The page you’re looking for may have moved or is not part of this sample site.</p>
           <ButtonLink to="/">Back to home</ButtonLink>
         </section>
       </main>

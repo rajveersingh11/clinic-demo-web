@@ -6,12 +6,10 @@ import {
   ChevronRight,
   ShieldCheck,
   Smile,
-  Sparkles,
 } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { PageMeta } from '../components/PageMeta'
-import { AssessmentLink, BookButton, FAQ, PageIntro } from '../components/UI'
-import { useBooking } from '../context/BookingContext'
+import { AssessmentLink, BookButton, FAQ, IllustrativeBadge, PageIntro } from '../components/UI'
 import { getTreatmentDetail, treatments } from '../data/treatments'
 import { siteConfig } from '../siteConfig'
 import { handleImageError, markImageLoaded } from '../utils/media'
@@ -21,17 +19,17 @@ export function TreatmentsPage() {
     <>
       <PageMeta
         title="Dental Treatments"
-        description={`Explore dental treatments and specialist care at ${siteConfig.clinicName} in ${siteConfig.city}.`}
+        description={`Explore general dental treatment information in this ${siteConfig.clinicName} sample for ${siteConfig.city}.`}
       />
       <main id="main-content">
         <PageIntro
-          eyebrow="Care for every kind of smile"
+          eyebrow="Sample treatment directory"
           title={
             <>
-              Thoughtful care, for <em>every smile.</em>
+              General dental <em>treatments.</em>
             </>
           }
-          lead="Explore our treatments, meet the specialists who provide them and find the next step that feels right for you."
+          lead="Explore general treatment pages included in this sample website to see how procedures, options and FAQs are structured."
         />
         <section className="section all-treatments-section">
           <div className="container all-treatments-grid">
@@ -59,7 +57,6 @@ export function TreatmentsPage() {
 
 export function TreatmentDetailPage() {
   const { slug = '' } = useParams()
-  const { openBooking } = useBooking()
   const treatment = getTreatmentDetail(slug)
   const faqs = treatment.faqs
 
@@ -67,7 +64,7 @@ export function TreatmentDetailPage() {
     <>
       <PageMeta
         title={`${treatment.title} in ${siteConfig.city}`}
-        description={`${treatment.title.toLowerCase()} at ${siteConfig.clinicName}. Explore your options, treatment steps and estimated cost range. Book a consultation in ${siteConfig.city}.`}
+        description={`General information about ${treatment.title.toLowerCase()} in this ${siteConfig.clinicName} sample website.`}
         faqs={faqs}
       />
       <main id="main-content">
@@ -81,7 +78,7 @@ export function TreatmentDetailPage() {
                 <ChevronRight size={13} aria-hidden="true" />
                 <span>{treatment.title}</span>
               </div>
-              <span className="eyebrow">Thoughtful specialist care</span>
+              <span className="eyebrow">General treatment guide</span>
               <h1>
                 {treatment.title} in {siteConfig.city}
               </h1>
@@ -95,21 +92,22 @@ export function TreatmentDetailPage() {
                 ))}
               </div>
               <div className="hero-actions">
-                <BookButton>Book a consultation</BookButton>
-                <AssessmentLink>Free smile assessment</AssessmentLink>
+                <BookButton>Book appointment</BookButton>
+                <AssessmentLink>Contact SKYON</AssessmentLink>
               </div>
             </div>
             <div className="treatment-hero-photo image-skeleton">
               <img
                 src={treatment.image}
-                alt={`${treatment.title} care at a modern dental clinic`}
+                alt={`Illustrative photograph for ${treatment.title}`}
                 fetchPriority="high"
                 onLoad={markImageLoaded}
                 onError={handleImageError}
               />
+              <IllustrativeBadge />
               <div className="treatment-photo-tag">
                 <ShieldCheck size={17} aria-hidden="true" />
-                <span>Clear options, no pressure</span>
+                <span>General treatment overview</span>
               </div>
             </div>
           </div>
@@ -118,11 +116,11 @@ export function TreatmentDetailPage() {
         <section className="section options-section">
           <div className="container">
             <div className="section-heading reveal">
-              <span className="eyebrow">Your options</span>
+              <span className="eyebrow">Treatment options</span>
               <h2>
-                There’s more than <em>one way forward.</em>
+                Comparing common <em>approaches.</em>
               </h2>
-              <p>We’ll talk through what is suitable for you and explain the details before you decide.</p>
+              <p>A dentist evaluates clinical suitability and explains available options before care begins.</p>
             </div>
             {slug === 'dental-implants' && (
               <div className="implant-anatomy reveal">
@@ -153,8 +151,8 @@ export function TreatmentDetailPage() {
             )}
             {slug === 'root-canal' && (
               <div className="signs-box reveal">
-                <h3>When should I get a tooth checked?</h3>
-                <p>These signs can have different causes. If something feels unusual, an examination can help you understand what is happening.</p>
+                <h3>When should a tooth be checked?</h3>
+                <p>These signs can have different causes. Only a clinical examination can identify the underlying issue.</p>
                 <div>
                   {['Persistent toothache', 'Sensitivity to heat or cold', 'Pain while chewing', 'Swelling or tenderness near a tooth'].map((sign) => (
                     <span key={sign}>
@@ -167,7 +165,7 @@ export function TreatmentDetailPage() {
             )}
             {slug === 'kids-dentistry' && (
               <div className="age-roadmap reveal">
-                <h3>A little roadmap for growing smiles</h3>
+                <h3>General milestones for growing smiles</h3>
                 <div>
                   {[
                     ['6–12 months', 'First visit & gentle introductions'],
@@ -180,20 +178,6 @@ export function TreatmentDetailPage() {
                       <p>{text}</p>
                     </div>
                   ))}
-                </div>
-              </div>
-            )}
-            {slug === 'cosmetic-dentistry' && (
-              <div className="trial-smile reveal">
-                <span className="trial-icon">
-                  <Sparkles size={24} aria-hidden="true" />
-                </span>
-                <div>
-                  <span className="eyebrow">Digital Smile Design</span>
-                  <h3>Meet your Trial Smile.</h3>
-                  <p>
-                    A digital preview can help you picture a proposed design before treatment. Your dentist will explain the plan and its limitations so you can make an informed choice.
-                  </p>
                 </div>
               </div>
             )}
@@ -223,9 +207,9 @@ export function TreatmentDetailPage() {
         <section className="process-section">
           <div className="container">
             <div className="section-heading reveal">
-              <span className="eyebrow eyebrow-light">One step at a time</span>
+              <span className="eyebrow eyebrow-light">Typical care pathway</span>
               <h2>
-                A clear path, <em>from first visit.</em>
+                General steps, <em>one stage at a time.</em>
               </h2>
             </div>
             <div className="process-grid">
@@ -240,47 +224,15 @@ export function TreatmentDetailPage() {
           </div>
         </section>
 
-        <section className="pricing-section">
-          <div className="container">
-            <div className="section-heading section-heading-row reveal">
-              <div>
-                <span className="eyebrow">Planning with clarity</span>
-                <h2>
-                  Understand your <em>options and costs.</em>
-                </h2>
-              </div>
-              <p>Final fees depend on your examination and treatment plan. We’ll always explain the estimated cost range before care begins.</p>
-            </div>
-            <div className="pricing-grid">
-              {treatment.prices.map((price) => (
-                <article className="price-card reveal" key={price.name}>
-                  <span className="eyebrow">{price.name}</span>
-                  <strong>{price.from}</strong>
-                  <p>{price.note}</p>
-                  <span className="emi-badge">
-                    <CheckCircle2 size={14} aria-hidden="true" /> 0% EMI options available
-                  </span>
-                  <button type="button" className="price-link" onClick={openBooking}>
-                    Discuss your options <ArrowRight size={15} aria-hidden="true" />
-                  </button>
-                </article>
-              ))}
-            </div>
-            <p className="pricing-disclaimer">
-              All fees shown are placeholders and represent an estimated cost range only. A written estimate is provided after examination.
-            </p>
-          </div>
-        </section>
-
         <section className="faq-section">
           <div className="container faq-grid">
             <div className="faq-intro reveal">
-              <span className="eyebrow">Good questions</span>
+              <span className="eyebrow">Common questions</span>
               <h2>
-                Answers before <em>you ask.</em>
+                Frequently asked <em>questions.</em>
               </h2>
-              <p>Still wondering about something? Our team is happy to help you find a clear answer.</p>
-              <BookButton>Talk to our team</BookButton>
+              <p>General educational answers shown as part of this sample dental website layout.</p>
+              <BookButton>Book appointment</BookButton>
             </div>
             <FAQ items={faqs} />
           </div>
@@ -289,7 +241,7 @@ export function TreatmentDetailPage() {
         <section className="related-section">
           <div className="container">
             <div className="section-heading">
-              <span className="eyebrow">You may also want to explore</span>
+              <span className="eyebrow">Explore more</span>
               <h2>
                 Related <em>treatments.</em>
               </h2>

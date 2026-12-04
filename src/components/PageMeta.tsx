@@ -12,14 +12,24 @@ function upsertMeta(selector: string, attrName: 'name' | 'property', attrValue: 
   tag.content = content
 }
 
-export function PageMeta({ title, description, faqs }: { title: string; description: string; faqs?: FAQItem[] }) {
+export function PageMeta({
+  title,
+  description,
+  faqs,
+  exactTitle = false,
+}: {
+  title: string
+  description: string
+  faqs?: FAQItem[]
+  exactTitle?: boolean
+}) {
   useEffect(() => {
-    const fullTitle = `${title} | ${siteConfig.clinicName}`
+    const fullTitle = exactTitle ? title : `${title} | ${siteConfig.clinicName}`
     document.title = fullTitle
     upsertMeta('meta[name="description"]', 'name', 'description', description)
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle)
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', description)
-  }, [description, title])
+  }, [description, exactTitle, title])
 
   useEffect(() => {
     if (!faqs?.length) return
@@ -40,34 +50,6 @@ export function PageMeta({ title, description, faqs }: { title: string; descript
       script.remove()
     }
   }, [faqs])
-
-  return null
-}
-
-export function BusinessSchema() {
-  useEffect(() => {
-    const script = document.createElement('script')
-    script.type = 'application/ld+json'
-    script.dataset.schema = 'dentist'
-    script.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Dentist',
-      name: siteConfig.clinicName,
-      telephone: siteConfig.phone,
-      address: { '@type': 'PostalAddress', streetAddress: siteConfig.address, addressCountry: 'IN' },
-      openingHours: 'Mo-Su 09:00-21:00',
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: siteConfig.googleRating,
-        reviewCount: siteConfig.reviewCount.replace('+', ''),
-      },
-      url: window.location.origin,
-    })
-    document.head.appendChild(script)
-    return () => {
-      script.remove()
-    }
-  }, [])
 
   return null
 }

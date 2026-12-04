@@ -1,11 +1,42 @@
-import { ArrowRight, ChevronDown, Star } from 'lucide-react'
+import { ArrowRight, ChevronDown, MessageCircle, Phone } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { useBooking } from '../context/BookingContext'
-import type { Doctor, Review } from '../data/clinicContent'
 import type { FAQItem } from '../data/treatments'
-import { siteConfig } from '../siteConfig'
+import { siteConfig, skyonTelHref, skyonWhatsappHref } from '../siteConfig'
 import { handleImageError, markImageLoaded } from '../utils/media'
+
+export function IllustrativeBadge() {
+  return <span className="illustrative-badge">Illustrative image</span>
+}
+
+export function DemoBookingNotice({
+  heading = 'Demo only. No appointments are booked.',
+  compact = false,
+}: {
+  heading?: string
+  compact?: boolean
+}) {
+  return (
+    <div className={`demo-notice-box ${compact ? 'demo-notice-compact' : ''}`}>
+      <span className="eyebrow">SKYON IT Solutions Sample</span>
+      <h3>{heading}</h3>
+      <p>
+        This is a generic dental clinic website sample. To request a website like this for your dental practice, contact SKYON IT Solutions directly.
+      </p>
+      <div className="demo-notice-actions">
+        <a className="button button-primary" href={skyonWhatsappHref} target="_blank" rel="noreferrer">
+          <MessageCircle size={17} aria-hidden="true" />
+          WhatsApp SKYON — {siteConfig.whatsappMessage}
+        </a>
+        <a className="button button-outline" href={skyonTelHref}>
+          <Phone size={17} aria-hidden="true" />
+          Call SKYON ({siteConfig.phone})
+        </a>
+      </div>
+    </div>
+  )
+}
 
 export function ButtonLink({ to, children, light = false }: { to: string; children: ReactNode; light?: boolean }) {
   return (
@@ -26,24 +57,12 @@ export function BookButton({ children = 'Book an appointment', className = '' }:
   )
 }
 
-export function AssessmentLink({ children = 'Get a free smile assessment' }: { children?: ReactNode }) {
+export function AssessmentLink({ children = 'View demo inquiry note' }: { children?: ReactNode }) {
   return (
     <Link className="button button-outline" to="/#smile-assessment">
       {children}
       <ArrowRight size={17} aria-hidden="true" />
     </Link>
-  )
-}
-
-export function TrustLine() {
-  return (
-    <div className="trust-line">
-      <span>
-        <Star size={15} fill="currentColor" aria-hidden="true" /> {siteConfig.googleRating} Google rating
-      </span>
-      <i aria-hidden="true" />
-      <span>{siteConfig.reviewCount} verified reviews</span>
-    </div>
   )
 }
 
@@ -58,7 +77,8 @@ export function PageIntro({ eyebrow, title, lead, image }: { eyebrow: string; ti
         </div>
         {image && (
           <div className="page-intro-image image-skeleton">
-            <img src={image} alt="" fetchPriority="high" onLoad={markImageLoaded} onError={handleImageError} />
+            <img src={image} alt="Illustrative dental clinic interior" fetchPriority="high" onLoad={markImageLoaded} onError={handleImageError} />
+            <IllustrativeBadge />
           </div>
         )}
       </div>
@@ -86,51 +106,5 @@ export function FAQ({ items }: { items: FAQItem[] }) {
         </article>
       ))}
     </div>
-  )
-}
-
-export function DoctorCard({ doctor }: { doctor: Doctor }) {
-  return (
-    <article className="doctor-card reveal">
-      <Link to={`/doctors/${doctor.slug}`} className="doctor-image image-skeleton">
-        <img src={doctor.image} alt={`Portrait of ${doctor.name}`} loading="lazy" onLoad={markImageLoaded} onError={handleImageError} />
-        <span className="doctor-image-arrow" aria-hidden="true">
-          <ArrowRight size={17} />
-        </span>
-      </Link>
-      <div className="doctor-info">
-        <span className="eyebrow">{doctor.degree}</span>
-        <h3>
-          <Link to={`/doctors/${doctor.slug}`}>{doctor.name}</Link>
-        </h3>
-        <p>{doctor.specialty}</p>
-        <Link className="doctor-link" to={`/doctors/${doctor.slug}`}>
-          Meet your doctor <ArrowRight size={15} aria-hidden="true" />
-        </Link>
-      </div>
-    </article>
-  )
-}
-
-export function ReviewCard({ review }: { review: Review }) {
-  return (
-    <article className="review-card reveal">
-      <div className="review-card-top">
-        <span className="review-avatar" aria-hidden="true">
-          {review.initials}
-        </span>
-        <span className="review-stars" aria-label="5 out of 5 stars">
-          ★★★★★
-        </span>
-        <span className="google-g" aria-hidden="true">
-          G
-        </span>
-      </div>
-      <blockquote>“{review.text}”</blockquote>
-      <div className="review-byline">
-        <strong>{review.name}</strong>
-        <span>{review.meta}</span>
-      </div>
-    </article>
   )
 }

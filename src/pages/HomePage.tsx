@@ -4,17 +4,15 @@ import {
   CheckCircle2,
   Heart,
   MoveUpRight,
-  ScanLine,
-  ShieldCheck,
+  Smartphone,
   Sparkles,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { AssessmentForm } from '../components/AssessmentForm'
-import { BlogPreview, ContactSection, ReviewsPreview } from '../components/Layout'
-import { BusinessSchema, PageMeta } from '../components/PageMeta'
-import { AssessmentLink, BookButton, DoctorCard, TrustLine } from '../components/UI'
+import { BlogPreview, ContactSection } from '../components/Layout'
+import { PageMeta } from '../components/PageMeta'
+import { AssessmentLink, BookButton, IllustrativeBadge } from '../components/UI'
 import { useBooking } from '../context/BookingContext'
-import { doctors } from '../data/clinicContent'
 import { treatments } from '../data/treatments'
 import { siteConfig } from '../siteConfig'
 import { handleImageError, markImageLoaded } from '../utils/media'
@@ -29,10 +27,10 @@ const FEATURED_SERVICES = [
 ]
 
 const WHY_POINTS = [
-  ['3D CBCT imaging', 'Detailed views that help your specialist plan with care.', ScanLine],
-  ['7-step sterilisation', 'Consistent protocols for a clean, prepared environment.', ShieldCheck],
-  ['Written treatment plans', 'Your options, timeline and estimated cost range in writing.', CheckCircle2],
-  ['Open 7 days', 'Appointments available every day, including weekends.', CalendarDays],
+  ['General treatment guides', 'Structured pages covering common dental procedures.', CheckCircle2],
+  ['Mobile-ready layout', 'Responsive design adapted for phones, tablets and desktops.', Smartphone],
+  ['Clear contact sections', 'Dedicated placement for clinic hours, address and inquiries.', CalendarDays],
+  ['Customisable branding', 'Colours, copy and photography tailored for each clinic.', Sparkles],
 ] as const
 
 export function HomePage() {
@@ -41,10 +39,10 @@ export function HomePage() {
   return (
     <>
       <PageMeta
-        title={`Gentle Dentist in ${siteConfig.city}`}
-        description={`Comfortable, considered dental care in ${siteConfig.city}. Meet our specialists, explore treatments and request a visit at ${siteConfig.clinicName}.`}
+        title="SKYON Demo | Dental Website Sample"
+        exactTitle
+        description={`Sample dental website design by SKYON IT Solutions for ${siteConfig.clinicName} in ${siteConfig.city}.`}
       />
-      <BusinessSchema />
       <main id="main-content">
         <section className="hero-section">
           <div className="hero-blob blob-one" />
@@ -52,48 +50,41 @@ export function HomePage() {
           <div className="container hero-grid">
             <div className="hero-copy reveal">
               <span className="eyebrow">
-                <span className="eyebrow-dot" /> Gentle dentistry, thoughtfully done
+                <span className="eyebrow-dot" /> {siteConfig.clinicName}
               </span>
               <h1>
-                Dental care in {siteConfig.city}, built around your <em>comfort.</em>
+                Dental care in {siteConfig.city}, built around patient <em>comfort.</em>
               </h1>
               <p className="hero-subtitle">
-                Digital precision, transparent treatment plans and a team that takes the time to listen. Come as you are; we’ll take it one step at a time.
+                A sample dental website layout featuring clear treatment information, calm typography and responsive navigation across desktop and mobile.
               </p>
-              <TrustLine />
               <div className="hero-actions">
-                <BookButton>Book your visit</BookButton>
-                <AssessmentLink>Free smile assessment</AssessmentLink>
+                <BookButton>Book appointment</BookButton>
+                <AssessmentLink>View inquiry demo</AssessmentLink>
               </div>
               <div className="hero-footnote">
-                <ShieldCheck size={15} aria-hidden="true" /> No pressure. No advance payment. Just good care.
+                Sample design by SKYON IT Solutions. Not a real clinic.
               </div>
             </div>
             <div className="hero-image-wrap reveal">
               <div className="hero-image-frame image-skeleton">
                 <img
                   src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=85"
-                  alt="A bright, welcoming modern dental clinic"
+                  alt="Illustrative modern dental clinic interior"
                   fetchPriority="high"
                   onLoad={markImageLoaded}
                   onError={handleImageError}
                 />
+                <IllustrativeBadge />
                 <div className="hero-image-label">
                   <span className="label-icon">
                     <Heart size={17} aria-hidden="true" />
                   </span>
                   <span>
-                    <strong>Care that starts with listening</strong>
-                    <small>Every visit, every smile</small>
+                    <strong>Sample clinic homepage</strong>
+                    <small>Responsive dental web template</small>
                   </span>
                 </div>
-              </div>
-              <div className="floating-review">
-                <span className="review-stars" aria-label="5 out of 5 stars">
-                  ★★★★★
-                </span>
-                <strong>{siteConfig.googleRating} / 5</strong>
-                <small>From {siteConfig.reviewCount} patient reviews</small>
               </div>
               <div className="hero-orbit" aria-hidden="true">
                 <Sparkles size={21} />
@@ -101,27 +92,9 @@ export function HomePage() {
             </div>
           </div>
           <div className="hero-bottom container">
-            <span>Thoughtful care for every age</span>
+            <span>General dental treatment guides</span>
             <span className="hero-bottom-line" />
-            <span>Specialists under one roof</span>
-          </div>
-        </section>
-
-        <section className="stats-strip">
-          <div className="container stats-grid">
-            {[
-              { value: siteConfig.yearsExperience, label: 'years of thoughtful care' },
-              { value: siteConfig.implantCount, label: 'implants placed' },
-              { value: siteConfig.specialists, label: 'dental specialists' },
-              { value: siteConfig.dentalChairs, label: 'comfortable treatment rooms' },
-            ].map((stat, index) => (
-              <div key={stat.label} className="stat-item reveal">
-                <span className="stat-number" style={{ animationDelay: `${index * 100}ms` }}>
-                  {stat.value}
-                </span>
-                <span>{stat.label}</span>
-              </div>
-            ))}
+            <span>Sample clinic website layout</span>
           </div>
         </section>
 
@@ -129,12 +102,12 @@ export function HomePage() {
           <div className="container">
             <div className="section-heading section-heading-row reveal">
               <div>
-                <span className="eyebrow">Care for every kind of smile</span>
+                <span className="eyebrow">Sample treatment pages</span>
                 <h2>
-                  Expert hands. <em>Human care.</em>
+                  General dental <em>treatments.</em>
                 </h2>
               </div>
-              <p>From a routine checkup to specialist treatment, the right next step starts with a conversation.</p>
+              <p>Explore how individual treatment pages present options, steps and frequently asked questions.</p>
             </div>
             <div className="services-grid">
               {FEATURED_SERVICES.map((service, index) => {
@@ -158,9 +131,9 @@ export function HomePage() {
                 Explore all treatments <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <span>
-                Not sure where to start?{' '}
+                Interested in a dental website?{' '}
                 <button type="button" onClick={openBooking}>
-                  Talk to our coordinator
+                  Contact SKYON
                 </button>
               </span>
             </div>
@@ -170,13 +143,15 @@ export function HomePage() {
         <section className="assessment-section" id="smile-assessment">
           <div className="container assessment-grid">
             <div className="assessment-copy reveal">
-              <span className="eyebrow eyebrow-light">A little clarity goes a long way</span>
+              <span className="eyebrow eyebrow-light">Website inquiry demo</span>
               <h2>
-                Curious about your smile? <em>Let’s talk.</em>
+                Want a site like this? <em>Let’s talk.</em>
               </h2>
-              <p>Share what’s on your mind. Our team will send a personalised plan and an estimated cost range within 24 hours—no obligation.</p>
+              <p>
+                This area demonstrates how an inquiry callout appears on the homepage. Booking and assessment forms are disabled in this sample.
+              </p>
               <div className="assessment-steps">
-                {['Tell us your goal', 'Add a photo (optional)', 'Get your plan in 24 hours'].map((step, index) => (
+                {['Browse sample pages', 'Review treatment guides', 'Message SKYON on WhatsApp'].map((step, index) => (
                   <div key={step}>
                     <span>{String(index + 1).padStart(2, '0')}</span>
                     <strong>{step}</strong>
@@ -184,36 +159,12 @@ export function HomePage() {
                 ))}
               </div>
               <div className="assessment-promise">
-                <ShieldCheck size={17} aria-hidden="true" /> Your details stay private and are only used to respond to you.
+                Demo only. No appointments are booked on this website.
               </div>
             </div>
             <AssessmentForm />
           </div>
           <div className="assessment-shape" />
-        </section>
-
-        <section className="section doctors-section">
-          <div className="container">
-            <div className="section-heading section-heading-row reveal">
-              <div>
-                <span className="eyebrow">People who care for people</span>
-                <h2>
-                  Meet your <em>dental team.</em>
-                </h2>
-              </div>
-              <p>Experienced specialists who explain your options and make room for your questions.</p>
-            </div>
-            <div className="doctor-grid">
-              {doctors.map((doctor) => (
-                <DoctorCard doctor={doctor} key={doctor.slug} />
-              ))}
-            </div>
-            <div className="centered-link">
-              <Link className="underlined-link" to="/doctors">
-                Meet the whole team <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
         </section>
 
         <section className="why-section">
@@ -222,24 +173,27 @@ export function HomePage() {
               <img
                 src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1100&q=85"
                 loading="lazy"
-                alt="Dental team preparing a modern treatment room"
+                alt="Illustrative dental treatment room"
                 onLoad={markImageLoaded}
                 onError={handleImageError}
               />
+              <IllustrativeBadge />
               <div className="why-image-note">
-                <ScanLine size={21} aria-hidden="true" />
+                <Sparkles size={21} aria-hidden="true" />
                 <span>
-                  <strong>Thoughtful by design</strong>
-                  <small>Technology that supports better conversations</small>
+                  <strong>Sample clinic layout</strong>
+                  <small>Customisable for dental practices</small>
                 </span>
               </div>
             </div>
             <div className="why-copy reveal">
-              <span className="eyebrow">A better kind of dental visit</span>
+              <span className="eyebrow">Template overview</span>
               <h2>
-                Good care is in the <em>details.</em>
+                Built for clarity on <em>every screen.</em>
               </h2>
-              <p className="muted-copy">The details matter: how we explain your options, how we prepare for your visit and how we support you afterwards.</p>
+              <p className="muted-copy">
+                This sample demonstrates how a dental clinic can organise treatment guides, patient education articles and contact details.
+              </p>
               <div className="why-points">
                 {WHY_POINTS.map(([title, text, PointIcon]) => (
                   <div className="why-point" key={title}>
@@ -254,13 +208,12 @@ export function HomePage() {
                 ))}
               </div>
               <Link to="/virtual-tour" className="button button-outline">
-                Take a 360° virtual tour <MoveUpRight size={16} aria-hidden="true" />
+                View virtual tour preview <MoveUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>
         </section>
 
-        <ReviewsPreview />
         <BlogPreview />
         <ContactSection />
       </main>

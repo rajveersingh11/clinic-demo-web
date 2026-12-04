@@ -1,24 +1,15 @@
 export const siteConfig = {
-  clinicName: '[Clinic Name]',
-  city: '[City]',
+  clinicName: 'SKYON Demo Dental Clinic',
+  city: 'Demo City',
+  address: 'SKYON Demo Address',
+  hours: 'SKYON Demo Hours',
   phone: '+91 70148 65202',
   whatsapp: '917014865202',
-  address: '12, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038',
-  googleMapsUrl: 'https://maps.google.com/?q=dentist+Indiranagar+Bengaluru',
-  mapEmbedUrl: 'https://maps.google.com/maps?q=dentist%20Indiranagar%20Bengaluru&output=embed',
-  hours: 'Mon–Sun, 9 AM–9 PM',
-  googleRating: '4.9',
-  reviewCount: '2,700+',
-  implantCount: '20,000+',
-  yearsExperience: '25+',
-  specialists: '6+',
-  dentalChairs: '20',
-  dciRegistration: '[Clinic DCI Registration No.]',
-  email: 'hello@clinic.example',
-  instagramUrl: 'https://instagram.com/',
-  facebookUrl: 'https://facebook.com/',
-  youtubeUrl: 'https://youtube.com/',
-  certifiedInvisalignProvider: false,
-  /** Optional POST endpoint for appointment & smile assessment submissions. Leave empty for demo mode. */
-  bookingEndpoint: '',
+  email: '[SKYON EMAIL]',
+  agencyUrl: 'https://skyonitsolutions.com/',
+  whatsappMessage: 'I am interested in a dental website',
 } as const
+
+export const skyonTelHref = `tel:${siteConfig.phone.replace(/\s/g, '')}`
+
+export const skyonWhatsappHref = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`

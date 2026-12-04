@@ -4,26 +4,10 @@ import './App.css'
 import { BookingModal } from './components/BookingModal'
 import { Footer, Header, MobileBar, WhatsAppFloat } from './components/Layout'
 import { BookingProvider } from './context/BookingContext'
-import {
-  AboutPage,
-  BlogArticlePage,
-  BlogPage,
-  DoctorProfilePage,
-  DoctorsPage,
-  GalleryPage,
-  ReviewsPage,
-} from './pages/ClinicPages'
+import { AboutPage, BlogArticlePage, BlogPage, GalleryPage } from './pages/ClinicPages'
 import { HomePage } from './pages/HomePage'
 import { TreatmentDetailPage, TreatmentsPage } from './pages/TreatmentPages'
-import {
-  ContactPage,
-  EmergencyPage,
-  LegalPage,
-  NotFoundPage,
-  PricingPage,
-  ThankYouPage,
-  VirtualTourPage,
-} from './pages/UtilityPages'
+import { ContactPage, EmergencyPage, LegalPage, NotFoundPage, VirtualTourPage } from './pages/UtilityPages'
 
 function AppContent() {
   const location = useLocation()
@@ -65,21 +49,16 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/doctors" element={<DoctorsPage />} />
-        <Route path="/doctors/:slug" element={<DoctorProfilePage />} />
         <Route path="/treatments" element={<TreatmentsPage />} />
         <Route path="/treatments/:slug" element={<TreatmentDetailPage />} />
-        <Route path="/reviews" element={<ReviewsPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogArticlePage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/emergency-dentist" element={<EmergencyPage />} />
-        <Route path="/pricing" element={<PricingPage />} />
         <Route path="/virtual-tour" element={<VirtualTourPage />} />
         <Route path="/privacy-policy" element={<LegalPage type="privacy" />} />
         <Route path="/terms" element={<LegalPage type="terms" />} />
-        <Route path="/thank-you" element={<ThankYouPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />
