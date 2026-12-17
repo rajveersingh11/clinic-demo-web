@@ -8,7 +8,6 @@ import {
   Menu,
   MessageCircle,
   Phone,
-  Smile,
   X,
 } from 'lucide-react'
 import { useState } from 'react'
@@ -18,7 +17,7 @@ import { articles } from '../data/clinicContent'
 import { treatments } from '../data/treatments'
 import { siteConfig, skyonTelHref, skyonWhatsappHref } from '../siteConfig'
 import { handleImageError, markImageLoaded } from '../utils/media'
-import { DemoBookingNotice, IllustrativeBadge } from './UI'
+import { BrandLogo, DemoBookingNotice } from './UI'
 
 const currentYear = new Date().getFullYear()
 
@@ -62,11 +61,11 @@ export function Header() {
         <div className="container header-inner">
           <Link className="brand" to="/" aria-label={`${siteConfig.clinicName} home`}>
             <span className="brand-mark">
-              <Smile size={24} strokeWidth={1.8} aria-hidden="true" />
+              <BrandLogo size={22} />
             </span>
             <span className="brand-copy">
               <strong>{siteConfig.clinicName}</strong>
-              <small>Dental Website Sample</small>
+              <small>{siteConfig.city}</small>
             </span>
           </Link>
           <button
@@ -200,19 +199,16 @@ export function BlogPreview() {
       <div className="container">
         <div className="section-heading section-heading-row reveal">
           <div>
-            <span className="eyebrow">Patient education sample</span>
-            <h2>
-              Notes for a <em>dental visit.</em>
-            </h2>
+            <span className="eyebrow">Patient journal</span>
+            <h2>Notes for your next dental visit</h2>
           </div>
-          <p>Sample dental journal articles showing how patient education content can be presented.</p>
+          <p>Practical guides on preventive habits, children’s appointments, and what to expect at a consultation.</p>
         </div>
         <div className="blog-grid">
           {articles.map((article) => (
             <Link to={`/blog/${article.slug}`} className="blog-card reveal" key={article.slug}>
               <div className="blog-image image-skeleton">
                 <img src={article.image} alt="" loading="lazy" onLoad={markImageLoaded} onError={handleImageError} />
-                <IllustrativeBadge />
                 <span>{article.read}</span>
               </div>
               <div className="blog-content">
@@ -240,24 +236,24 @@ export function ContactSection() {
     <section className="contact-section">
       <div className="container contact-grid">
         <div className="contact-copy reveal">
-          <span className="eyebrow eyebrow-light">Sample contact layout</span>
+          <span className="eyebrow eyebrow-light">Visit &amp; inquiries</span>
           <h2>
-            Demo clinic details &amp; <em>SKYON contact.</em>
+            {siteConfig.clinicName} · {siteConfig.city}
           </h2>
           <p>
-            Placeholder clinic address and hours are shown below for layout demonstration. Contact SKYON IT Solutions to customise this template for your dental clinic.
+            Reach out by phone or WhatsApp for template customization, or review the sample clinic hours and address below.
           </p>
           <div className="contact-detail">
             <MapPin size={18} aria-hidden="true" />
             <div>
-              <strong>Sample address</strong>
+              <strong>Clinic address</strong>
               <span>{siteConfig.address}</span>
             </div>
           </div>
           <div className="contact-detail">
             <Clock3 size={18} aria-hidden="true" />
             <div>
-              <strong>Sample hours</strong>
+              <strong>Hours</strong>
               <span>{siteConfig.hours}</span>
             </div>
           </div>
@@ -303,11 +299,11 @@ export function Footer() {
           <div className="footer-brand">
             <Link className="brand brand-light" to="/">
               <span className="brand-mark">
-                <Smile size={24} aria-hidden="true" />
+                <BrandLogo size={22} />
               </span>
               <span className="brand-copy">
                 <strong>{siteConfig.clinicName}</strong>
-                <small>Dental Website Sample</small>
+                <small>{siteConfig.city}</small>
               </span>
             </Link>
             <p>Sample dental clinic website design by SKYON IT Solutions. Not a real clinic.</p>

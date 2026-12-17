@@ -1,11 +1,11 @@
 export const siteConfig = {
-  clinicName: 'SKYON Demo Dental Clinic',
-  city: 'Demo City',
-  address: 'SKYON Demo Address',
-  hours: 'SKYON Demo Hours',
+  clinicName: 'Oakwood Dental Studio',
+  city: 'Parkview',
+  address: '142 Parkview Avenue, Suite 2B',
+  hours: 'Mon–Sat · 9:00 AM – 6:30 PM',
   phone: '+91 70148 65202',
   whatsapp: '917014865202',
-  email: '[SKYON EMAIL]',
+  email: 'hello@oakwooddental.example',
   agencyUrl: 'https://skyonitsolutions.com/',
   whatsappMessage: 'I am interested in a dental website',
 } as const

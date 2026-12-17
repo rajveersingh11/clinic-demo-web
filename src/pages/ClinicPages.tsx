@@ -194,8 +194,7 @@ export function BlogArticlePage() {
             <h1>{article.title}</h1>
             <p className="article-deck">{article.deck}</p>
             <div className="article-hero-image-wrap image-skeleton">
-              <img className="article-hero-image" src={article.image} alt="" fetchPriority="high" onLoad={markImageLoaded} onError={handleImageError} />
-              <IllustrativeBadge />
+              <img className="article-hero-image" src={article.image} alt={article.imageAlt} fetchPriority="high" onLoad={markImageLoaded} onError={handleImageError} />
             </div>
             <div className="article-body">
               {article.sections.map((section) => (

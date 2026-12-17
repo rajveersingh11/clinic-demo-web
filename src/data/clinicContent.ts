@@ -4,6 +4,7 @@ export type Article = {
   title: string
   read: string
   image: string
+  imageAlt: string
   deck: string
   sections: { heading: string; body: string }[]
 }
@@ -14,7 +15,8 @@ export const articles: Article[] = [
     category: 'A calmer first visit',
     title: 'How to help your child feel at ease at the dentist',
     read: '4 min read',
-    image: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=840&q=80',
+    image: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=840&q=80',
+    imageAlt: 'Bright, calm dental treatment room prepared for a routine appointment',
     deck: 'Simple ways parents can turn an unfamiliar first appointment into a calm, curious experience.',
     sections: [
       {
@@ -33,6 +35,7 @@ export const articles: Article[] = [
     title: 'What to expect from your first aligner consultation',
     read: '6 min read',
     image: 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=840&q=80',
+    imageAlt: 'Close-up of a person fitting a clear orthodontic aligner',
     deck: 'From oral health checks and bite assessments to realistic timelines, here is what typically happens at an initial consultation.',
     sections: [
       {
@@ -50,7 +53,8 @@ export const articles: Article[] = [
     category: 'Everyday dental care',
     title: 'A simple routine for healthier gums and teeth',
     read: '3 min read',
-    image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=840&q=80',
+    image: 'https://images.unsplash.com/photo-1663755489920-5e09f66d011a?auto=format&fit=crop&w=840&q=80',
+    imageAlt: 'Smiling dentist performing a gentle routine checkup with a patient',
     deck: 'Small, sustainable daily habits make far more difference than aggressive brushing.',
     sections: [
       {
@@ -66,10 +70,8 @@ export const articles: Article[] = [
 ]
 
 export const galleryImages: [string, string][] = [
-  ['https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80', 'Sample clinic reception area'],
-  ['https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=80', 'Sample dental treatment room'],
-  ['https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80', 'Sample dental consultation space'],
-  ['https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80', 'Sample clinical care room'],
-  ['https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=80', 'Sample dental chair setting'],
-  ['https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80', 'Sample clinic interior'],
+  ['https://images.unsplash.com/photo-1662837775146-871f817c7887?auto=format&fit=crop&w=900&q=80', 'Dentist caring for a patient under operatory lighting'],
+  ['https://images.unsplash.com/photo-1663755489920-5e09f66d011a?auto=format&fit=crop&w=900&q=80', 'Routine dental checkup and consultation'],
+  ['https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80', 'Clear aligner fit demonstration'],
+  ['https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80', 'Modern dental treatment room'],
 ]

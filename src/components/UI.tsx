@@ -6,8 +6,19 @@ import type { FAQItem } from '../data/treatments'
 import { siteConfig, skyonTelHref, skyonWhatsappHref } from '../siteConfig'
 import { handleImageError, markImageLoaded } from '../utils/media'
 
+export function BrandLogo({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <path
+        d="M12.2 9.5c-2.6 0-4.7 2.1-4.7 4.9 0 4.1 2 8.2 3.4 11.8.5 1.4 1.9 1.8 2.7.7l2.5-3.6c1-1.3 3.1-1.3 4.1 0l2.5 3.6c.8 1.1 2.2.7 2.7-.7 1.4-3.6 3.4-7.7 3.4-11.8 0-2.8-2.1-4.9-4.7-4.9-2 0-3.5 1-4.7 2-.8.6-1.8.6-2.6 0-1.2-1-2.7-2-4.6-2Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
 export function IllustrativeBadge() {
-  return <span className="illustrative-badge">Illustrative image</span>
+  return null
 }
 
 export function DemoBookingNotice({
